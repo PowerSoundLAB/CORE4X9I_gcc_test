@@ -1,0 +1,1 @@
+taskkill /IM openocd.exe /F >nul 2>&1 || echo OpenOCD не запущен

@@ -1,0 +1,84 @@
+{
+    "version": "2.0.0",
+    "tasks" : [
+        {
+            "label": "build",
+            "group": "build",
+            "type": "shell",
+            "command": "make -j4",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "color": "#8bdeff",
+                    "label": "$(code) Build",
+                    "detail": "Build"
+                }
+            }
+        },
+        {
+            "label": "clean",
+            "group": "build",
+            "type": "shell",
+            "command": "make clean",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "color": "#279219",
+                    "label": "$(clear-all) Clean",
+                    "detail": "Clean ALL"
+                }
+            }
+        },
+        {
+            "label": "burn",
+            "group": "build",
+            "type": "shell",
+            "command": "make burn",
+            "dependsOn": ["build"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "color": "#b1580f",
+                    "label": "$(cloud-upload) Burn",
+                    "detail": "Clean ALL"
+                }
+            }
+        },
+        {
+            "label": "kill openOCD",
+            "group": "build",
+            "type": "shell",
+            "command": "./openOCD-kill.bat",
+            "options": {
+                "cwd": "${workspaceFolder}/scripts",
+                "statusbar": {
+                    "hide": true
+                }
+            }
+        }
+    ]
+}

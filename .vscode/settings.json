@@ -1,0 +1,5 @@
+{
+    "cortex-debug.armToolchainPath": "C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.3 rel1/bin",
+    "cortex-debug.openocdPath": "C:/ProgramData/chocolatey/bin/openocd",
+    "cortex-debug.variableUseNaturalFormat": true,
+}

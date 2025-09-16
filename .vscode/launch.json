@@ -1,0 +1,30 @@
+{
+  // Используйте IntelliSense, чтобы узнать о возможных атрибутах.
+  // Наведите указатель мыши, чтобы просмотреть описания существующих атрибутов.
+  // Для получения дополнительной информации посетите: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+
+    {
+      "name": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/CORE4X9I_gcc_test.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "svdFile": "STM32F429.svd",
+      "servertype": "openocd",
+      "configFiles": [
+        "C:/ProgramData/chocolatey/lib/openocd/tools/install/share/openocd/scripts/interface/stlink.cfg",
+        "C:/ProgramData/chocolatey/lib/openocd/tools/install/share/openocd/scripts/target/stm32f4x.cfg"
+      ],
+      "liveWatch": {
+        "enabled": true,
+        "samplesPerSecond": 2
+      },
+      "preLaunchTask": "burn",
+      "postDebugTask": "kill openOCD",
+      "postRestartCommands": ["exit"]
+    }
+  ]
+}
